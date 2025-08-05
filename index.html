@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Lahore Bakery </title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .page {
+      display: none;
+    }
+    .active-page {
+      display: block;
+      animation: fadeIn 0.5s;
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+    .product-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+    }
+    .qr-code {
+      background: white;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body class="bg-amber-50 font-sans min-h-screen">
+  <!-- Navigation -->
+  <nav class="bg-amber-800 text-white shadow-lg">
+    <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <h1 class="text-2xl font-bold">Lahore bakery</h1>
+      <div class="flex items-center space-x-4">
+        <button onclick="showPage('home')" class="nav-link px-3 py-2 rounded hover:bg-amber-700 transition">Home</button>
+        <button onclick="showPage('about')" class="nav-link px-3 py-2 rounded hover:bg-amber-700 transition">About</button>
+        <button onclick="showPage('products')" class="nav-link px-3 py-2 rounded hover:bg-amber-700 transition">Products</button>
+        <button onclick="showPage('cart')" class="nav-link px-3 py-2 rounded hover:bg-amber-700 transition">
+          Cart (<span id="cart-count">0</span>)
+        </button>
+        
+      </div>
+    </div>
+  </nav>
+
+  <!-- Home Page -->
+  <div id="home" class="page container mx-auto px-4 py-8 active-page">
+    <div class="flex flex-col md:flex-row items-center">
+      <div class="md:w-1/2 mb-8 md:mb-0 md:pr-8">
+        <h2 class="text-4xl font-bold text-amber-900 mb-4">Freshly Baked Delights</h2>
+        <p class="text-lg text-amber-800 mb-6">
+          We bake happiness into every product with the finest ingredients and traditional recipes. 
+          Order now and taste the difference of artisanal baking!
+        </p>
+        <button onclick="showPage('products')" class="bg-amber-600 hover:bg-amber-700 text-white font-bold py-3 px-6 rounded-lg transition">
+          Browse Our Products
+        </button>
+      </div>
+      <div class="md:w-1/2">
+        <img src="images/bakery 1.png" alt="Bakery interior showing various pastries and cakes in a glass display case with warm lighting" class="rounded-lg shadow-xl">
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <h3 class="text-2xl font-bold text-amber-900 mb-6 text-center">Our Specialty</h3>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="h-40 mb-4 overflow-hidden rounded-lg">
+            <img src="images/cake.png" alt="Decadent chocolate cake with layers and chocolate shavings" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold text-amber-900 mb-2">Signature Cakes</h4>
+          <p class="text-amber-800">Handcrafted with premium ingredients and customized to your taste.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="h-40 mb-4 overflow-hidden rounded-lg">
+            <img src="images/french.png" alt="Assortment of fresh croissants on a wooden board" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold text-amber-900 mb-2">French Pastries</h4>
+          <p class="text-amber-800">Light, flaky and buttery delights baked fresh every morning.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md text-center">
+          <div class="h-40 mb-4 overflow-hidden rounded-lg">
+            <img src="images/cookies.png" alt="Selection of decorated cookies with colorful icing" class="w-full h-full object-cover">
+          </div>
+          <h4 class="text-xl font-bold text-amber-900 mb-2">Artisan Cookies</h4>
+          <p class="text-amber-800">Perfectly crisp, chewy, and sweet treats for any occasion.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16">
+      <h2 class="text-3xl font-bold text-amber-900 mb-8 text-center">Meet Our Bakers</h2>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+        <div class="bg-white p-6 rounded-lg shadow-md flex items-center">
+          <div class="w-32 h-32 rounded-full overflow-hidden mr-6">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ef130b8a-491f-40be-9873-72cbea413e7a.png" alt="Maria Sanchez - Master Baker and Founder" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-amber-800">Maria Sanchez</h3>
+            <p class="text-gray-600">Founder & Master Baker</p>
+            <p class="text-gray-700 mt-2">With over 20 years of experience in artisanal baking, Maria brings traditional European techniques to every recipe.</p>
+          </div>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow-md flex items-center">
+          <div class="w-32 h-32 rounded-full overflow-hidden mr-6">
+            <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/291de1ef-304b-4aca-a06f-84e3f40f18c4.png" alt="James Peterson - Pastry Chef" class="w-full h-full object-cover">
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-amber-800">James Peterson</h3>
+            <p class="text-gray-600">Pastry Chef</p>
+            <p class="text-gray-700 mt-2">James specializes in French patisserie and brings innovation to our classic recipes while maintaining quality.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="mt-16 bg-amber-100 p-8 rounded-lg">
+      <h2 class="text-3xl font-bold text-amber-900 mb-6 text-center">Our Promise</h2>
+      <div class="max-w-3xl mx-auto text-center">
+        <p class="text-lg text-amber-800 mb-4">
+          At Lahore Bakery , we promise to use only the finest ingredients - locally sourced whenever possible - and traditional baking methods to bring you authentic flavors and textures.
+        </p>
+        <p class="text-lg text-amber-800">
+          Every bite tells our story of passion and dedication to the art of baking.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- Products Page -->
+  <div id="products" class="page container mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-amber-900 mb-8 text-center">Our Delicious Selection</h2>
+    
+    <div class="flex justify-center mb-8 space-x-4">
+      <button onclick="filterProducts('all')" class="category-btn px-4 py-2 rounded-full bg-amber-600 text-white font-medium">All Items</button>
+      <button onclick="filterProducts('cakes')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Cakes</button>
+      <button onclick="filterProducts('pastries')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Pastries</button>
+      <button onclick="filterProducts('breads')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Breads</button>
+      <button onclick="filterProducts('croissant')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Croissant</button>
+      <button onclick="filterProducts('macaron')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Macaron</button>
+      <button onclick="filterProducts('rolls')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Rolls</button>
+      <button onclick="filterProducts('icecream')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Ice Cream</button>
+      <button onclick="filterProducts('donut')" class="category-btn px-4 py-2 rounded-full bg-amber-100 text-amber-800 font-medium hover:bg-amber-200">Donut</button>
+    </div>
+    
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8" id="products-container">
+      <!-- Product 1 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="cakes">
+        <div class="h-48 overflow-hidden">
+          <img src="images/red valvet.png" alt="Red velvet cake slice with cream cheese frosting and raspberries" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Red Velvet Cake</h3>
+          <p class="text-gray-600 mb-4">Moist, velvety layers with our signature cream cheese frosting.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹500.00</span>
+            <button onclick="addToCart('Red Velvet Cake', 500)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 2 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="croissant">
+        <div class="h-48 overflow-hidden">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/ff22c2a9-e1d2-4bce-a65b-d4f7d9cc33ae.png" alt="Cross-section of a chocolate croissant showing flaky layers" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Chocolate Croissant</h3>
+          <p class="text-gray-600 mb-4">Buttery, flaky pastry with rich chocolate filling.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹250.50</span>
+            <button onclick="addToCart('Chocolate Croissant', 250.5)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 3 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="macaron">
+        <div class="h-48 overflow-hidden">
+          <img src="images/macron box.png" alt="Assorted macarons in pastel colors arranged in a circle" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Macaron Box</h3>
+          <p class="text-gray-600 mb-4">Set of 6 delicately crisp and chewy French macarons.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹180.00</span>
+            <button onclick="addToCart('Macaron Box', 180)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 4 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="cakes">
+        <div class="h-48 overflow-hidden">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/29af942b-4d4b-4e39-959a-aacff96c84f8.png" alt="Moist carrot cake with cream cheese frosting and walnut topping" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Carrot Cake</h3>
+          <p class="text-gray-600 mb-4">Spiced cake with carrots, walnuts and cream cheese frosting.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹240.00</span>
+            <button onclick="addToCart('Carrot Cake', 240)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Product 5 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="breads">
+        <div class="h-48 overflow-hidden">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/cabd7472-44b0-4c09-9290-e4aaf7b1da87.png" alt="Freshly baked sourdough bread with crispy crust on a wooden board" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Artisan Sourdough</h3>
+          <p class="text-gray-600 mb-4">Traditional sourdough with perfect crust and airy crumb.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹850.50</span>
+            <button onclick="addToCart('Artisan Sourdough', 850.5)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+         <!-- Product 6 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="icecream">
+        <div class="h-48 overflow-hidden">
+          <img src="images/icecream sunday.png" alt="Ice Cream" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Ice Cream Sunday</h3>
+          <p class="text-gray-600 mb-4">Traditional sourdough with perfect crust and airy crumb.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹250.50</span>
+            <button onclick="addToCart('Artisan Sourdough', 250.5)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+       <!-- Product 7 -->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="donut">
+        <div class="h-48 overflow-hidden">
+          <img src="images/choclate donut.png" alt="Choclate Donut" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Ice Cream Sunday</h3>
+          <p class="text-gray-600 mb-4">Traditional sourdough with perfect crust and airy crumb.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹250.50</span>
+            <button onclick="addToCart('Artisan Sourdough', 250.5)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+      <!-- Product 8-->
+      <div class="product-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-category="rolls">
+        <div class="h-48 overflow-hidden">
+          <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/5977be78-50a2-4151-ac6f-2d4a0213c41a.png" alt="Perfectly glazed cinnamon rolls with icing dripping down the sides" class="w-full h-full object-cover">
+        </div>
+        <div class="p-4">
+          <h3 class="text-xl font-bold text-amber-900 mb-2">Cinnamon Rolls</h3>
+          <p class="text-gray-600 mb-4">Soft, gooey rolls with cinnamon sugar and cream cheese glaze.</p>
+          <div class="flex justify-between items-center">
+            <span class="text-lg font-bold text-amber-800">₹150.50 each</span>
+            <button onclick="addToCart('Cinnamon Roll', 150.5)" class="bg-amber-600 hover:bg-amber-700 text-white px-4 py-2 rounded transition">
+              Add to Cart
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Page -->
+  <div id="about" class="page container mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-amber-900 mb-8 text-center">Our Story</h2>
+    <div class="flex flex-col md:flex-row items-center gap-8">
+      <div class="md:w-1/2">
+        <img src="images/bakery2.png" alt="Lahore Bakery Bakery Bakery Bakery bakery team preparing fresh pastries" class="rounded-lg shadow-xl">
+      </div>
+      <div class="md:w-1/2">
+        <h3 class="text-2xl font-bold text-amber-800 mb-4">Baking With Love Since 2010</h3>
+        <p class="text-gray-700 mb-4">
+          Lahore Bakery  was founded by master baker Maria Sanchez with a simple mission: to create 
+          artisanal baked goods using traditional recipes and the finest ingredients.
+        </p>
+        <p class="text-gray-700 mb-4">
+          What started as a small neighborhood bakery has grown into a beloved local institution, 
+          but we still make everything by hand with the same care and attention to detail.
+        </p>
+        <div class="bg-amber-100 p-4 rounded-lg">
+          <h4 class="font-bold text-amber-800 mb-2">Our Hours:</h4>
+          <p class="text-gray-700">Mon-Fri: 7am - 7pm</p>
+          <p class="text-gray-700">Sat-Sun: 8am - 5pm</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Cart Page -->
+  <div id="cart" class="page container mx-auto px-4 py-8">
+    <h2 class="text-3xl font-bold text-amber-900 mb-8 text-center">Your Cart</h2>
+    
+    <div class="max-w-2xl mx-auto">
+      <div id="cart-items" class="bg-white rounded-lg shadow-md p-6 mb-8">
+        <p class="text-center text-gray-500" id="empty-cart-message">Your cart is empty</p>
+        <!-- Cart items will be dynamically inserted here -->
+      </div>
+
+      <div class="bg-white rounded-lg shadow-md p-6">
+        <h3 class="text-xl font-bold text-amber-900 mb-4">Checkout via WhatsApp</h3>
+        <p class="mb-6 text-gray-600">Confirm your order by scanning the QR code or clicking the WhatsApp button below. Our team will assist you with payment and delivery options.</p>
+        
+        <div class="flex flex-col md:flex-row items-center justify-between">
+          <div class="mb-6 md:mb-0">
+            <div class="qr-code mb-4">
+              <img src="https://storage.googleapis.com/workspace-0f70711f-8b4e-4d94-86f1-2a93ccde5887/image/7b1ffc49-c80a-4f72-a07a-7bb44f3d1316.png" alt="QR code linking to Lahore Bakery Bakery Bakery Bakery Bakery WhatsApp" class="w-40 h-40 object-contain">
+            </div>
+            <p class="text-sm text-gray-500 text-center">Scan to message us on WhatsApp</p>
+          </div>
+
+          <div class="text-center md:text-left">
+            <p class="text-xl mb-2"><span class="font-bold">Total:</span> ₹<span id="cart-total">0.00</span></p>
+            <a id="whatsapp-link" href="#" class="inline-block bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-lg transition no-underline">
+              <i class="mr-2">[WhatsApp Icon]</i> Message Us on WhatsApp
+            </a>
+            <p class="text-sm text-gray-500 mt-2">Or click to chat directly</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="bg-amber-800 text-white py-8 mt-12">
+    <div class="container mx-auto px-4">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div>
+          <h3 class="text-xl font-bold mb-4">Lahore Bakery </h3>
+          <p class="text-amber-100">Freshly baked happiness in every bite since 2010.</p>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold mb-4">Quick Links</h3>
+          <ul class="space-y-2">
+            <li><button onclick="showPage('home')" class="hover:text-amber-300">Home</button></li>
+            <li><button onclick="showPage('products')" class="hover:text-amber-300">Products</button></li>
+            <li><button onclick="showPage('about')" class="hover:text-amber-300">About Us</button></li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="text-xl font-bold mb-4">Contact</h3>
+          <address class="not-italic text-amber-100">
+            123 Baker Street<br>
+            Sweetville, SV 12345<br>
+            Phone: (123) 456-7890<br>
+            Email: hello@sweetdelights.com
+          </address>
+        </div>
+      </div>
+      <div class="border-t border-amber-700 mt-8 pt-6 text-center text-sm text-amber-100">
+        &copy; 2023 Lahore Bakery . All rights reserved.
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // Initialize cart if not exists
+    if (!localStorage.getItem('cart')) {
+      localStorage.setItem('cart', JSON.stringify([]));
+    }
+
+    // Navigation functions
+    function showPage(pageId) {
+      document.querySelectorAll('.page').forEach(page => {
+        page.classList.remove('active-page');
+      });
+      document.getElementById(pageId).classList.add('active-page');
+      
+      // Special page handling
+      if (pageId === 'cart') {
+        updateCartDisplay();
+      }
+      // Scroll to top on page change
+      window.scrollTo(0, 0);
+    }
+
+    // Cart functions
+    function addToCart(productName, price) {
+      const cart = JSON.parse(localStorage.getItem('cart'));
+      cart.push({ name: productName, price: price });
+      localStorage.setItem('cart', JSON.stringify(cart));
+      updateCartCount();
+      
+      // Show confirmation
+      alert(`${productName} has been added to your cart!`);
+    }
+
+    function updateCartCount() {
+      const cart = JSON.parse(localStorage.getItem('cart'));
+      document.getElementById('cart-count').textContent = cart.length;
+    }
+
+    function updateCartDisplay() {
+      const cart = JSON.parse(localStorage.getItem('cart'));
+      const cartItemsContainer = document.getElementById('cart-items');
+      
+      // Update cart count
+      updateCartCount();
+
+      if (cart.length === 0) {
+        document.getElementById('empty-cart-message').style.display = 'block';
+        cartItemsContainer.innerHTML = '<p class="text-center text-gray-500" id="empty-cart-message">Your cart is empty</p>';
+        document.getElementById('cart-total').textContent = '0.00';
+        document.getElementById('whatsapp-link').href = '#';
+        return;
+      }
+
+      document.getElementById('empty-cart-message').style.display = 'none';
+
+      // Create cart items list
+      let cartHTML = '';
+      let total = 0;
+      
+      cart.forEach((item, index) => {
+        total += item.price;
+        cartHTML += `
+          <div class="flex justify-between items-center py-3 border-b border-gray-100">
+            <div>
+              <h4 class="font-medium">${item.name}</h4>
+              <span class="text-sm text-gray-500">₹${item.price.toFixed(2)}</span>
+            </div>
+            <button onclick="removeFromCart(${index})" class="text-red-500 hover:text-red-700">
+              [X]
+            </button>
+          </div>
+        `;
+      });
+
+      cartItemsContainer.innerHTML = cartHTML;
+      document.getElementById('cart-total').textContent = total.toFixed(2);
+      
+      // Generate WhatsApp message
+      const message = `Hello Lahore Bakery ! I'd like to order:\n\n${
+        cart.map(item => `- ${item.name} (₹${item.price.toFixed(2)})`).join('\n')
+      }\n\nTotal: ₹${total.toFixed(2)}`;
+      
+      // Encode message for WhatsApp URL
+      const encodedMessage = encodeURIComponent(message);
+      const whatsappNumber = '9311577552'; // Replace with actual WhatsApp number
+      document.getElementById('whatsapp-link').href = `https://wa.me/${9311577552}?text=${encodedMessage}`;
+    }
+
+    function removeFromCart(index) {
+      const cart = JSON.parse(localStorage.getItem('cart'));
+      cart.splice(index, 1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    window.location.reload()
+      updateCartDisplay();
+    }  
+
+    // Product filtering
+    function filterProducts(category) {
+      const products = document.querySelectorAll('.product-card');
+      products.forEach(product => {
+        if (category === 'all' || product.getAttribute('data-category') === category) {
+          product.style.display = 'block';
+        } else {
+          product.style.display = 'none';
+        }
+      });
+      
+      // Update active button styling
+      document.querySelectorAll('.category-btn').forEach(btn => {
+        if (btn.textContent.toLowerCase().includes(category) || 
+            (category === 'all' && btn.textContent.includes('All'))) {
+          btn.classList.remove('bg-amber-100', 'text-amber-800');
+          btn.classList.add('bg-amber-600', 'text-white');
+        } else {
+          btn.classList.remove('bg-amber-600', 'text-white');
+          btn.classList.add('bg-amber-100', 'text-amber-800');
+        }
+      });
+    }
+
+    // Initialize cart count and show all products on page load
+    document.addEventListener('DOMContentLoaded', () => {
+      updateCartCount();
+      filterProducts('all');
+    });
+  </script>
+</body>
+</html>
+
